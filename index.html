@@ -319,7 +319,7 @@ function pic(p){
  return `<span class="pic">${E(p)}</span>`;
 }
 
-/* ===================== 課程內容（來自何嘉仁聯絡簿 8/31～11/9） ===================== */
+/* ===================== 課程內容（來自何嘉仁聯絡簿 8/31～12/11） ===================== */
 const SCHOOL=[['desk','書桌','svg:desk'],['chair','椅子','🪑'],['whiteboard','白板','svg:board'],['pencil','鉛筆','✏️'],['eraser','橡皮擦','svg:eraser'],['marker','白板筆','svg:marker'],['bookbag','書包','🎒'],['water bottle','水壺','svg:bottle'],['pencil box','鉛筆盒','svg:pbox'],['ruler','尺','📏'],['crayon','蠟筆','🖍️']];
 const COLORS=[['red','紅色','col:#ff3b4e'],['yellow','黃色','col:#ffd60a'],['pink','粉紅色','col:#ff8cc6'],['green','綠色','col:#3ccf4e'],['purple','紫色','col:#9b5de5'],['orange','橘色','col:#ff8c1a'],['blue','藍色','col:#2f80ff'],['black','黑色','col:#2a2a2a'],['white','白色','col:#fff'],['gold','金色','col:gold']];
 const COLOR_OBJ={red:['🍎','🍓','❤️'],yellow:['🍌','🌻','🐥'],pink:['🌸','🐷','🎀'],green:['🐸','🥦','🍀'],purple:['🍇','🔮','🍆'],orange:['🍊','🥕','🎃'],blue:['💧','🫐','🐳'],black:['🎱','🐈‍⬛','🕶️'],white:['🥚','☁️','🦢'],gold:['🏆','👑','🔔']};
@@ -340,6 +340,19 @@ const PHON=[['A','apple','蘋果','🍎'],['B','ball','球','⚽'],['C','cat','�
 const FRUIT=[['apples','蘋果','x2:🍎','apple'],['oranges','柳橙','x2:🍊','orange'],['bananas','香蕉','x2:🍌','banana'],['grapes','葡萄','🍇','grape'],['pears','梨子','x2:🍐','pear'],['guavas','芭樂','x2:svg:guava','guava'],['watermelons','西瓜','x2:🍉','watermelon'],['pineapples','鳳梨','x2:🍍','pineapple']];
 const CLOTHES=[['a shoe','鞋子（一隻）','👟',0],['shoes','鞋子（一雙）','x2:👟',1],['a jacket','夾克','🧥',0],['a T-shirt','T恤','👕',0],['pants','長褲','👖',1],['a sock','襪子（一隻）','svg:sock',0],['socks','襪子（一雙）','x2:svg:sock',1],['a skirt','裙子','svg:skirt',0],['a shirt','襯衫','👔',0],['shorts','短褲','🩳',1]];
 const PHONW=PHON.map(p=>[p[1],p[2],p[3],p[0]]);
+// 11/11～11/30 What can you do? I can ___.
+const ACTS=[['dance','跳舞','💃'],['hop','單腳跳','🦘'],['jump','跳','🤸'],['run','跑','🏃'],['build a house','蓋房子','h:'+E('🔨')+E('🏠')],['climb a tree','爬樹','h:'+E('🧗')+E('🌳')],['draw a fish','畫一條魚','h:'+E('🖍️')+E('🐟')],['fly a kite','放風箏','🪁'],
+ ['sing','唱歌','🎤'],['skip','蹦蹦跳跳地走','h:'+E('👧')+E('🎵')],['swim','游泳','🏊'],['walk','走路','🚶'],['help me','幫助我','🤝'],['play tag','玩鬼抓人','h:'+E('🏃‍♀️')+E('🏃')],['read a book','看書','📖'],['write my name','寫我的名字','✍️']];
+// 11/18～11/30 I am happy. Is she ___? Are you ___?
+const DESC=[['happy','開心的','😊'],['sad','難過的','😢'],['mad','生氣的','😠'],['bored','無聊的','🥱'],['excited','興奮的','🤩'],['scared','害怕的','😱'],['sick','生病的','🤒'],['hungry','餓的','🤤'],
+ ['beautiful','美麗的','👸'],['handsome','帥氣的','🤵'],['tall','高的','🦒'],['short','矮的','h:<span class="emo" style="font-size:.55em;align-self:flex-end">🐁</span>'],['brave','勇敢的','🦸'],['smart','聰明的','🤓'],['strong','強壯的','💪'],['cute','可愛的','🐣'],['ugly','醜的','👹'],
+ ['fat','胖的','🐷'],['thin','瘦的','🦩'],['dirty','髒的','💩'],['clean','乾淨的','🧼'],['slow','慢的','🐢'],['quick','快的','🐇']];
+// 12/1～12/11 What does she like? She likes ___.（第 5 欄：1=昆蟲、0=不是昆蟲）
+const ANI=[['lions','獅子','x2:🦁','lion'],['snakes','蛇','x2:🐍','snake'],['zebras','斑馬','x2:🦓','zebra'],['ducks','鴨子','x2:🦆','duck'],['dogs','狗','x2:🐶','dog'],['cats','貓','x2:🐱','cat'],['mice','老鼠','x2:🐭','mouse'],['pigs','豬','x2:🐷','pig'],
+ ['rabbits','兔子','x2:🐰','rabbit'],['foxes','狐狸','x2:🦊','fox'],['turtles','烏龜','x2:🐢','turtle'],['monkeys','猴子','x2:🐒','monkey'],['birds','鳥','x2:🐦','bird'],['frogs','青蛙','x2:🐸','frog'],
+ ['bees','蜜蜂','x2:🐝','bee',1],['butterflies','蝴蝶','x2:🦋','butterfly',1],['beetles','甲蟲','x2:🪲','beetle',1],['spiders','蜘蛛','x2:🕷️','spider',0],
+ ['fish','魚','x2:🐟','fish'],['whales','鯨魚','x2:🐳','whale'],['dolphins','海豚','x2:🐬','dolphin'],['sharks','鯊魚','x2:🦈','shark']];
+const NAMES=[['Amy','she'],['Mia','she'],['Ben','he'],['Tom','he']];
 
 const KD=[
 {name:'文具城堡',en:'School Castle',icon:'🏰',bg:'linear-gradient(160deg,#ffb3d9,#d4b0ff)',src:'8/31～9/11 文具、What is this? / Is this your ___?',
@@ -373,8 +386,17 @@ const KD=[
  words:FRUIT,gens:['listen','look','likeQ','likeQ','likeListen','whatAre'],lookEn:'What are they?',mons:[['🐝','蜜蜂怪'],['🐒','搗蛋猴']],boss:['🦝','貪吃浣熊王'],
  speak:['apples','oranges','bananas','grapes','pears','guavas','watermelons','pineapples','What do you like?','I like apples.','I like bananas.']},
 {name:'公主衣櫥城',en:'Princess Closet',icon:'👗',bg:'linear-gradient(160deg,#f5c2ff,#ffd0e6)',src:'11/4～11/9 衣服、Is this a jacket? Are they shoes?',
- words:CLOTHES,gens:['listen','listen','isThisC','areTheyC','whatC'],mons:[['🐀','小老鼠'],['🦊','狐狸精']],boss:['🧙‍♀️','壞巫婆'],
- speak:['a shoe','shoes','a jacket','a T-shirt','pants','socks','a skirt','a shirt','shorts','Is this a jacket?','Yes, it is a jacket.','Are they shoes?','No, they are not shoes. They are socks.']}
+ words:CLOTHES,gens:['listen','listen','isThisC','areTheyC','whatC'],mons:[['🐀','小老鼠'],['🦊','狐狸精']],boss:['👹','衣服怪獸王'],
+ speak:['a shoe','shoes','a jacket','a T-shirt','pants','socks','a skirt','a shirt','shorts','Is this a jacket?','Yes, it is a jacket.','Are they shoes?','No, they are not shoes. They are socks.']},
+{name:'才藝舞台',en:'Can-Do Stage',icon:'🎤',bg:'linear-gradient(160deg,#ffd6a5,#caffbf)',src:'11/11～11/30 動作、What can you do? I can ___. Can you ___?',
+ words:ACTS,groups:[ACTS.slice(0,8),ACTS.slice(8)],gens:['listen','listen','look','canQ','canYN','canYN'],lookEn:'What can you do?',mons:[['🤡','小丑怪'],['🦗','蟋蟀怪']],boss:['🎭','面具怪'],
+ speak:['dance','jump','run','sing','swim','walk','fly a kite','climb a tree','read a book','What can you do?','I can dance.','Can you swim?','Yes, I can swim.','No, I cannot swim.']},
+{name:'心情魔鏡',en:'Feelings Mirror',icon:'🪞',bg:'linear-gradient(160deg,#ffc8dd,#cdb4db)',src:'11/18～11/30 心情與外表、I am happy. Is she ___? Are you ___?',
+ words:DESC,groups:[DESC.slice(0,8),DESC.slice(8,17),DESC.slice(17)],gens:['listen','listen','look','feelQ','areYouQ','areYouQ'],lookEn:'What is it?',mons:[['😈','小惡魔'],['🕸️','蜘蛛網怪']],boss:['👺','天狗怪'],
+ speak:['happy','excited','bored','hungry','scared','brave','strong','beautiful','I am happy and excited.','She is beautiful.','Are you hungry?','Yes, I am hungry.','No, I am not sad.']},
+{name:'動物好朋友樂園',en:'Animal Friends Park',icon:'🦋',bg:'linear-gradient(160deg,#b9fbc0,#a3c4f3)',src:'12/1～12/11 動物、昆蟲、海洋動物、What does she like? Do you like ___?',
+ words:ANI,groups:[ANI.slice(0,8),ANI.slice(8,14),ANI.slice(14,18),ANI.slice(18)],gens:['listen','listen','look','likesQ','likeYN','likeYN','insectQ'],lookEn:'What are they?',mons:[['🦂','蠍子怪'],['🐙','章魚怪']],boss:['🧙‍♀️','壞巫婆'],
+ speak:['lions','rabbits','monkeys','butterflies','spiders','dolphins','whales','sharks','What do you like?','I like rabbits.','She likes the dolphins.','Do you like cats?','Yes, I like cats.','No, we do not like snakes.']}
 ];
 const ALLW=[];KD.forEach((k,ki)=>k.words.forEach(w=>ALLW.push([w,ki])));
 function findPic(t){const w=ALLW.find(x=>x[0][0].toLowerCase()===t.toLowerCase());if(w)return w[0];return null;}
@@ -558,6 +580,23 @@ GEN.areTheyC=K=>{const many=CLOTHES.filter(c=>c[3]),t=rnd(many),yes=Math.random(
  return {kind:'areTheyC',zh:'看圖回答：是還是不是？',say:q,en:q,center:pic(t[2]),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:yes?'y':'n',after:yes?`Yes, they are ${t[0]}.`:`No, they are not ${a[0]}. They are ${t[0]}.`,w:t};};
 GEN.whatC=K=>{const t=rnd(CLOTHES),s=x=>x[3]?`They are ${x[0]}.`:`It is ${x[0]}.`;const os=shuffle([t,...others(CLOTHES,t,2)]);
  return {kind:'whatC',zh:'這是什麼？選出正確的句子',say:'What is it?',en:'What is it?',center:pic(t[2]),layout:'words',opts:os.map(o=>({html:s(o),val:o[0],sayIt:s(o)})),ans:t[0],after:s(t),w:t};};
+// 主詞：0=你(I) 1=某人(she/he) 2=你和某人(we) 3=兩個人(they)
+function subj(){const m=Math.random()*4|0,n=rnd(NAMES),n2=rnd(NAMES.filter(x=>x!==n));
+ return [{ask:'you',p:'I',be:'Are you',am:'am',do:'Do you',zh:'你'},{ask:n[0],p:n[1],be:'Is '+n[0],am:'is',do:'Does '+n[0],zh:n[0],one:1},{ask:'you and '+n[0],p:'we',be:'Are you and '+n[0],am:'are',do:'Do you and '+n[0],zh:'你和 '+n[0]},{ask:n[0]+' and '+n2[0],p:'they',be:'Are '+n[0]+' and '+n2[0],am:'are',do:'Do '+n[0]+' and '+n2[0],zh:n[0]+' 和 '+n2[0]}][m];}
+GEN.canQ=K=>{const t=rnd(ACTS),s=x=>`I can ${x[0]}.`;const os=shuffle([t,...others(ACTS,t,2)]);
+ return {kind:'canQ',zh:'你會做什麼？看圖回答',say:'What can you do?',en:'What can you do?',center:pic(t[2]),layout:'words',opts:os.map(o=>({html:'🌟 '+s(o),val:o[0],sayIt:s(o)})),ans:t[0],after:s(t),w:t};};
+GEN.canYN=K=>{const A=ACTS.filter(x=>!/\b(me|my)\b/.test(x[0])),t=rnd(A),yes=Math.random()<.5,a=yes?t:rnd(others(A,t,1)),u=subj();const q=`Can ${u.ask} ${a[0]}?`,Y=`Yes, ${u.p} can ${a[0]}.`,N=`No, ${u.p} cannot ${a[0]}.`;
+ return {kind:'canYN',zh:`${u.zh} 會嗎？圖片是會做的事，看圖回答`,say:q,en:q,center:pic(t[2]),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:yes?'y':'n',after:yes?Y:`${N} ${cap(u.p)} can ${t[0]}.`,w:t};};
+GEN.feelQ=K=>{const g=rnd(K.groups),t=rnd(g),n=rnd(NAMES),s=x=>`${cap(n[1])} is ${x[0]}.`;const os=shuffle([t,...others(g,t,2)]);
+ return {kind:'feelQ',zh:`看看 ${n[0]}，選出正確的句子`,say:`Look at ${n[0]}.`,en:`Look at ${n[0]}.`,center:pic(t[2]),layout:'words',opts:os.map(o=>({html:s(o),val:o[0],sayIt:s(o)})),ans:t[0],after:`${n[0]} is ${t[0]}.`,w:t};};
+GEN.areYouQ=K=>{const g=rnd(K.groups),t=rnd(g),yes=Math.random()<.5,a=yes?t:rnd(others(g,t,1)),u=subj();const q=`${u.be} ${a[0]}?`,Y=`Yes, ${u.p} ${u.am} ${a[0]}.`,N=`No, ${u.p} ${u.am} not ${a[0]}.`;
+ return {kind:'areYouQ',zh:`${u.zh} 是這樣嗎？看圖回答`,say:q,en:q,center:pic(t[2]),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:yes?'y':'n',after:yes?Y:`${N} ${cap(u.p)} ${u.am} ${t[0]}.`,w:t};};
+GEN.likesQ=K=>{const g=rnd(K.groups),t=rnd(g),u=subj(),v=u.one?'likes':'like',s=x=>`${cap(u.p)} ${v} ${x[0]}.`;const q=`What ${u.one?'does':'do'} ${u.ask} like?`;const os=shuffle([t,...others(g,t,2)]);
+ return {kind:'likesQ',zh:`${u.zh} 喜歡什麼？看圖回答`,say:q,en:q,center:pic(t[2]),layout:'words',opts:os.map(o=>({html:'💖 '+s(o),val:o[0],sayIt:s(o)})),ans:t[0],after:s(t),w:t};};
+GEN.likeYN=K=>{const g=rnd(K.groups),t=rnd(g),yes=Math.random()<.5,a=yes?t:rnd(others(g,t,1)),u=subj();const q=`${u.do} like ${a[0]}?`,Y=`Yes, ${u.p} ${u.one?'likes':'like'} ${a[0]}.`,N=`No, ${u.p} ${u.one?'does':'do'} not like ${a[0]}.`;
+ return {kind:'likeYN',zh:`圖片是 ${u.zh} 喜歡的動物，看圖回答`,say:q,en:q,center:pic(t[2])+E('💖'),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:yes?'y':'n',after:yes?Y:`${N} ${cap(u.p)} ${u.one?'likes':'like'} ${t[0]}.`,w:t};};
+GEN.insectQ=K=>{const t=rnd(ANI.filter(a=>a.length>4));const q=`Are ${t[0]} insects?`,Y='Yes, they are insects.',N='No, they are not insects.';
+ return {kind:'insectQ',zh:'牠們是昆蟲嗎？（昆蟲有 6 隻腳喔）',say:q,en:q,center:pic(t[2]),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:t[4]?'y':'n',after:t[4]?`Yes, ${t[0]} are insects.`:`No, ${t[0]} are not insects. They have eight legs.`,w:t};};
 
 /* ===================== 打怪 ===================== */
 let B=null;
