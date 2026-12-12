@@ -352,6 +352,11 @@ const ANI=[['lions','獅子','x2:🦁','lion'],['snakes','蛇','x2:🐍','snake'
  ['rabbits','兔子','x2:🐰','rabbit'],['foxes','狐狸','x2:🦊','fox'],['turtles','烏龜','x2:🐢','turtle'],['monkeys','猴子','x2:🐒','monkey'],['birds','鳥','x2:🐦','bird'],['frogs','青蛙','x2:🐸','frog'],
  ['bees','蜜蜂','x2:🐝','bee',1],['butterflies','蝴蝶','x2:🦋','butterfly',1],['beetles','甲蟲','x2:🪲','beetle',1],['spiders','蜘蛛','x2:🕷️','spider',0],
  ['fish','魚','x2:🐟','fish'],['whales','鯨魚','x2:🐳','whale'],['dolphins','海豚','x2:🐬','dolphin'],['sharks','鯊魚','x2:🦈','shark']];
+// 11/11～12/11 拼讀（sat、pin、dog、jet、cup、sick…）
+const CVC=[['cat','貓','🐱'],['rat','老鼠','🐀'],['hat','帽子','🎩'],['bat','蝙蝠','🦇'],['map','地圖','🗺️'],['tap','水龍頭','🚰'],['man','男人','🧔'],['van','廂型車','🚐'],
+ ['pin','圖釘','📌'],['tin','罐頭','🥫'],['pig','豬','🐷'],['dig','挖','⛏️'],['kid','小孩','🧒'],['sit','坐下','🪑'],['kiss','親親','💋'],['sick','生病','🤒'],
+ ['dog','狗','🐶'],['fog','霧','🌫️'],['jog','慢跑','🏃'],['mop','拖把','🧹'],['cop','警察','👮'],['hot','熱的','🔥'],
+ ['jet','噴射機','✈️'],['wet','濕的','💦'],['vet','獸醫','h:'+E('🧑‍⚕️')+E('🐶')],['cup','杯子','☕'],['bus','公車','🚌'],['sun','太陽','☀️'],['pack','背包','🎒']];
 const NAMES=[['Amy','she'],['Mia','she'],['Ben','he'],['Tom','he']];
 
 const KD=[
@@ -395,8 +400,11 @@ const KD=[
  words:DESC,groups:[DESC.slice(0,8),DESC.slice(8,17),DESC.slice(17)],gens:['listen','listen','look','feelQ','areYouQ','areYouQ'],lookEn:'What is it?',mons:[['😈','小惡魔'],['🕸️','蜘蛛網怪']],boss:['👺','天狗怪'],
  speak:['happy','excited','bored','hungry','scared','brave','strong','beautiful','I am happy and excited.','She is beautiful.','Are you hungry?','Yes, I am hungry.','No, I am not sad.']},
 {name:'動物好朋友樂園',en:'Animal Friends Park',icon:'🦋',bg:'linear-gradient(160deg,#b9fbc0,#a3c4f3)',src:'12/1～12/11 動物、昆蟲、海洋動物、What does she like? Do you like ___?',
- words:ANI,groups:[ANI.slice(0,8),ANI.slice(8,14),ANI.slice(14,18),ANI.slice(18)],gens:['listen','listen','look','likesQ','likeYN','likeYN','insectQ'],lookEn:'What are they?',mons:[['🦂','蠍子怪'],['🐙','章魚怪']],boss:['🧙‍♀️','壞巫婆'],
- speak:['lions','rabbits','monkeys','butterflies','spiders','dolphins','whales','sharks','What do you like?','I like rabbits.','She likes the dolphins.','Do you like cats?','Yes, I like cats.','No, we do not like snakes.']}
+ words:ANI,groups:[ANI.slice(0,8),ANI.slice(8,14),ANI.slice(14,18),ANI.slice(18)],gens:['listen','listen','look','likesQ','likeYN','likeYN','insectQ'],lookEn:'What are they?',mons:[['🦂','蠍子怪'],['🐙','章魚怪']],boss:['🧌','山怪'],
+ speak:['lions','rabbits','monkeys','butterflies','spiders','dolphins','whales','sharks','What do you like?','I like rabbits.','She likes the dolphins.','Do you like cats?','Yes, I like cats.','No, we do not like snakes.']},
+{name:'拼讀小屋',en:'Phonics Cottage',icon:'🏡',bg:'linear-gradient(160deg,#fde2a7,#ffc2d1)',src:'11/11～12/11 拼讀 s a t p i n、短母音 a e i o u、ck',
+ words:CVC,gens:['listen','listen','missQ','missQ','spellQ','rhymeQ'],mons:[['🐌','蝸牛怪'],['🦔','刺蝟怪']],boss:['🧙‍♀️','壞巫婆'],
+ speak:['cat','hat','map','pin','pig','sit','dog','mop','hot','jet','wet','cup','sick','pack']}
 ];
 const ALLW=[];KD.forEach((k,ki)=>k.words.forEach(w=>ALLW.push([w,ki])));
 function findPic(t){const w=ALLW.find(x=>x[0][0].toLowerCase()===t.toLowerCase());if(w)return w[0];return null;}
@@ -595,6 +603,14 @@ GEN.likesQ=K=>{const g=rnd(K.groups),t=rnd(g),u=subj(),v=u.one?'likes':'like',s=
  return {kind:'likesQ',zh:`${u.zh} 喜歡什麼？看圖回答`,say:q,en:q,center:pic(t[2]),layout:'words',opts:os.map(o=>({html:'💖 '+s(o),val:o[0],sayIt:s(o)})),ans:t[0],after:s(t),w:t};};
 GEN.likeYN=K=>{const g=rnd(K.groups),t=rnd(g),yes=Math.random()<.5,a=yes?t:rnd(others(g,t,1)),u=subj();const q=`${u.do} like ${a[0]}?`,Y=`Yes, ${u.p} ${u.one?'likes':'like'} ${a[0]}.`,N=`No, ${u.p} ${u.one?'does':'do'} not like ${a[0]}.`;
  return {kind:'likeYN',zh:`圖片是 ${u.zh} 喜歡的動物，看圖回答`,say:q,en:q,center:pic(t[2])+E('💖'),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:yes?'y':'n',after:yes?Y:`${N} ${cap(u.p)} ${u.one?'likes':'like'} ${t[0]}.`,w:t};};
+const BIGW=w=>`<div style="font:700 46px Fredoka,sans-serif;letter-spacing:8px;color:#7a3fc0;margin-top:6px">${w}</div>`;
+const rime=w=>w.slice(w.search(/[aeiou]/));
+GEN.missQ=K=>{const t=rnd(CVC),w=t[0],V='aeiou',i=Math.random()*w.length|0,ch=w[i];const pool=(V.includes(ch)?V:'bcdfghjklmnprstvw').split('').filter(c=>c!==ch&&!CVC.some(x=>x[0]===w.slice(0,i)+c+w.slice(i+1)));const os=shuffle([ch,...pickN(pool,2)]);
+ return {kind:'missQ',zh:'少了哪個字母？看圖聽聽看',say:w,center:`<div style="text-align:center">${pic(t[2])}${BIGW(w.slice(0,i)+'_'+w.slice(i+1))}</div>`,layout:'words',opts:os.map(o=>({html:`<span style="font:700 40px Fredoka,sans-serif">${o}</span>`,val:o,sayIt:o})),ans:ch,after:w,w:t};};
+GEN.spellQ=K=>{const t=rnd(CVC),w=t[0],V='aeiou',set=new Set();let g=0;while(set.size<2&&g++<60){const i=Math.random()*w.length|0,ch=w[i];const p=(V.includes(ch)?V:'bcdfghklmnprst').replace(ch,'').split('');const x=w.slice(0,i)+rnd(p)+w.slice(i+1);if(x!==w&&!['tit','fag','cum','dik','fuk','pis','nig','jap','cok','sht'].includes(x))set.add(x);}
+ const os=shuffle([w,...set]);return {kind:'spellQ',zh:'看圖，選出正確的拼法',say:w,center:pic(t[2]),layout:'words',opts:os.map(o=>({html:`<span style="font:700 34px Fredoka,sans-serif;letter-spacing:3px">${o}</span>`,val:o,sayIt:o})),ans:w,after:w,w:t};};
+GEN.rhymeQ=K=>{const has=CVC.filter(a=>CVC.some(b=>b!==a&&rime(b[0])===rime(a[0]))),t=rnd(has),m=rnd(CVC.filter(b=>b!==t&&rime(b[0])===rime(t[0]))),ds=pickN(CVC.filter(b=>rime(b[0])!==rime(t[0])),2);
+ return {kind:'rhymeQ',zh:`哪一個跟 ${t[0]} 押韻（後面的聲音一樣）？`,say:`Which one rhymes with ${t[0]}?`,center:`<div style="text-align:center">${pic(t[2])}${BIGW(t[0])}</div>`,layout:'pics',opts:shuffle([m,...ds]).map(o=>({html:pic(o[2]),label:o[0],val:o[0],sayIt:o[0]})),ans:m[0],after:`${t[0]}, ${m[0]}`,w:m};};
 GEN.insectQ=K=>{const t=rnd(ANI.filter(a=>a.length>4));const q=`Are ${t[0]} insects?`,Y='Yes, they are insects.',N='No, they are not insects.';
  return {kind:'insectQ',zh:'牠們是昆蟲嗎？（昆蟲有 6 隻腳喔）',say:q,en:q,center:pic(t[2]),layout:'words',opts:[{html:'⭕ '+Y,val:'y',sayIt:Y},{html:'❌ '+N,val:'n',sayIt:N}],ans:t[4]?'y':'n',after:t[4]?`Yes, ${t[0]} are insects.`:`No, ${t[0]} are not insects. They have eight legs.`,w:t};};
 
